@@ -2,6 +2,7 @@ import SceneKit
 import SwiftUI
 
 /// 3D 表示（AR ではないプレビュー）用のノードを作る
+@MainActor
 enum SceneFactory {
     /// 家具 1 つ分のノード。原点は底面の中心、大きさは登録寸法（m）に合わせる
     static func furnitureNode(_ item: FurnitureItem) -> SCNNode {

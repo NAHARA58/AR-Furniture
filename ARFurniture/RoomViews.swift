@@ -237,15 +237,21 @@ struct RoomSettingsView: View {
 
 // MARK: - 平面図
 
+@MainActor
 enum FloorGeometry {
     /// 上から見た家具の四隅（cm、部屋座標）
     static func corners(_ p: Placement, item: FurnitureItem) -> [CGPoint] {
         let a = p.angleDeg * .pi / 180
         let c = cos(a), s = sin(a)
         let hw = item.widthCm / 2, hd = item.depthCm / 2
-        return [(-hw, -hd), (hw, -hd), (hw, hd), (-hw, hd)].map { (x, y) in
-            CGPoint(x: p.xCm + x * c - y * s, y: p.zCm + x * s + y * c)
+        let local: [(Double, Double)] = [(-hw, -hd), (hw, -hd), (hw, hd), (-hw, hd)]
+        var out: [CGPoint] = []
+        for (x, y) in local {
+            let px: Double = p.xCm + x * c - y * s
+            let py: Double = p.zCm + x * s + y * c
+            out.append(CGPoint(x: px, y: py))
         }
+        return out
     }
 
     /// 壁までの距離（マイナスははみ出し）
