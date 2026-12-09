@@ -146,7 +146,7 @@ struct SCNSceneHolder {
     var scene = SCNScene()
     private var lastItem: FurnitureItem?
 
-    mutating func update(_ item: FurnitureItem) {
+    @MainActor mutating func update(_ item: FurnitureItem) {
         guard item.widthCm != lastItem?.widthCm || item.depthCm != lastItem?.depthCm ||
               item.heightCm != lastItem?.heightCm || item.hue != lastItem?.hue ||
               item.modelFile != lastItem?.modelFile else { return }
